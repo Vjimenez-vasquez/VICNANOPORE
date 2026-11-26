@@ -1,7 +1,7 @@
 # VICNANOPORE
 VICNANOPORE
 
-# 1: CODE 2: basecalling code 
+# 1: CODE 2: basecalling code (basecalling.dorado.sh)
 ```r
 
 #/usr/bin/bash
@@ -24,9 +24,12 @@ echo " " ;
 ls -lSh ;
 echo " " ;
 echo "...done!"
+
+# USAGE: colocar el código en la carpeta donde tambien se encuenta "pod5/"
+# bash basecalling.dorado.sh
 ```
 
-# 2: CODE 1 : mapping code
+# 2: CODE 1 : mapping code (commands.nanopore.sh)
 ```r
 
 #!/usr/bin/env bash
@@ -189,4 +192,7 @@ echo -e "${NC}"
 echo -e ""
 echo -e "BYE!"
 echo -e ""
+
+# USAGE: colocar el código en la carpeta donde se encuentran los archivos "FASTQ.GZ" y el "genoma_de_referencia.fasta"
+# bash commands.nanopore.sh genoma_de_referencia.fasta
 ```
