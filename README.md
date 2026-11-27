@@ -1,10 +1,28 @@
 # VICNANOPORE
 VICNANOPORE
 
-# 1: CODE 2: basecalling code (basecalling.dorado.sh)
+# 0: generar los archivos basecalling.dorado.sh y commands.nanopore.sh
+```r
+1. copiar el contenido de cada CODE, dependiendo del caso (ej. commands.nanopore.sh)
+2. en el terminal:
+   cat > commands.nanopore.sh
+3. ENTER
+4. pegar el contenido
+5. ENTER
+6. cntrl + c
+7. chmod 777 commands.nanopore.sh
+```
+
+# 1: CODE 1 : basecalling code (basecalling.dorado.sh)
 ```r
 
-#/usr/bin/bash
+#!/usr/bin/env bash
+
+# 0. programas a instalar en el entorno "dorado"
+# conda install bioconda::minimap2
+# conda install hcc::dorado
+
+source "$(conda info --base)/etc/profile.d/conda.sh"
 
 echo "... GENERANDO ARCHIVO 'BAM'..."
 echo " "
@@ -29,7 +47,7 @@ echo "...done!"
 # bash basecalling.dorado.sh
 ```
 
-# 2: CODE 1 : mapping code (commands.nanopore.sh)
+# 2: CODE 2 : mapping code (commands.nanopore.sh)
 ```r
 
 #!/usr/bin/env bash
