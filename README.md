@@ -47,8 +47,14 @@ ls -lSh ;
 echo " " ;
 echo "...done!"
 
-# USAGE: colocar el código en la carpeta donde tambien se encuenta "pod5/"
-# bash basecalling.dorado.sh
+# USAGE: colocar el código en la carpeta donde tambien se encuentra "pod5/"
+# bash basecalling.dorado.sh MODELO
+
+# donde "MODELO" puede ser una de las tres siguientes opciones: 
+# fast, emplear para el modo rápido "bash basecalling.dorado.sh fast"
+# hac, emplear para el modo intermedio "bash basecalling.dorado.sh hac"
+# sup, emplear para el modo más preciso "bash basecalling.dorado.sh sup"
+
 ```
 
 # 2: CODE 2 : mapping code (commands.nanopore.sh)
