@@ -18,21 +18,25 @@ VICNANOPORE
 
 #!/usr/bin/env bash
 
-# 0. programas a instalar en el entorno "dorado"
+# 0. creación del entorno "dorado" y programas a instalar en ese entorno
+# conda create -n dorado
+# conda activate dorado
 # conda install bioconda::minimap2
 # conda install hcc::dorado
 
 source "$(conda info --base)/etc/profile.d/conda.sh"
 
-echo "... GENERANDO ARCHIVO 'BAM'..."
+MODEL=$1
+
+echo "... (1/4) GENERANDO ARCHIVO 'BAM'..."
 echo " "
-dorado basecaller fast pod5/ --kit-name SQK-NBD114-96 > basecalls.bam ;
-echo "...GENERANDO 'FASTQ DEMULTIPLEX'..."
+dorado basecaller "$MODEL" pod5/ --kit-name SQK-NBD114-96 > basecalls.bam ;
+echo "... (2/4) GENERANDO 'FASTQ DEMULTIPLEX'..."
 echo " "
 dorado demux --no-classify --output-dir FASTQ/ --emit-fastq basecalls.bam ;
-echo "...EL PROCESO DE DEMULTIPLEXADO CON DORADO HA FINALIZADO..."
+echo "... (3/4) EL PROCESO DE DEMULTIPLEXADO CON DORADO HA FINALIZADO..."
 echo " "
-echo "...COMPRIMIENDO FASTQ..."
+echo "... (4/4) COMPRIMIENDO FASTQ..."
 cd FASTQ/ ;
 gzip *
 echo "...LOS ARCHIVOS SE COMPRIMIERON CON EXITO..."
